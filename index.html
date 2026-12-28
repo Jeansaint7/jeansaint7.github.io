@@ -101,7 +101,7 @@ const set=l=>{document.documentElement.lang=l==='pt'?'pt-BR':l;document.document
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
 document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
 const pt=l==='pt',wait=pt||ios;
-const home='https://saintnation.app/'+(l==='pt'||l==='ar'?l+'/':'');$('notify').href=home+'#wait-topo';$('site').href=home;
+const home='https://saintnation.app/'+(l==='pt'||l==='ar'||l==='es'?l+'/':'');$('notify').href=home+'#wait-topo';$('site').href=home;
 $('notify').classList.toggle('first',wait);$('play').classList.toggle('first',!wait)};
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>set(b.dataset.l));
 const asked=new URLSearchParams(location.search).get('lang')||(navigator.language||'en').slice(0,2).toLowerCase();
