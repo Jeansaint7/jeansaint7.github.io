@@ -48,12 +48,17 @@ h2{margin:0;font:500 1.625rem/1.1 Newsreader,Plex,Georgia,serif}
 .go small{display:block;font-weight:400;font-size:.9375rem;color:var(--smoke);margin-top:2px}
 .go .first small{color:#3d3419}
 .go #site{order:3}
+.follow{margin-top:26px;padding-top:22px;border-top:1px solid var(--seam)}
+.follow .nets{margin-top:16px}
+.follow .nets li:first-child a{background:#0e0d0cb3;border-color:#6d6046;color:inherit}
+.follow .nets li:first-child span{color:var(--smoke)}
+@media(max-width:340px){.follow .nets a{padding-inline:12px}}
 .work{margin:40px 0 0;color:var(--smoke)}
 .work a{display:inline-block;padding:6px 0;color:var(--ivory);overflow-wrap:anywhere;border-bottom:1px solid var(--brass)}
 .tongues{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px}
 .tongues button{background:none;border:0;padding:12px 0;min-height:44px;font:400 1rem Jost,Plex,sans-serif;color:#a69e8f;cursor:pointer}
 .tongues button[aria-pressed=true]{color:var(--ivory);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:6px}
-@media(hover:hover){.go a:hover,.nets a:hover{border-color:var(--brass)}}
+@media(hover:hover){.go a:hover,.nets a:hover,.follow .nets li:first-child a:hover{border-color:var(--brass)}}
 @media(min-width:860px){
 .page{max-width:none;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .scene{position:sticky;top:0;height:100vh;aspect-ratio:auto}
@@ -85,6 +90,13 @@ html[lang=ar] body,html[lang=ar] a{letter-spacing:0!important;line-height:1.5}
 <a id="site" href="https://saintnation.app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><span><span data-t="site">See the app at saintnation.app</span></span></a>
 </div>
 </section>
+<section class="follow">
+<h2 data-t="follow">Follow the app</h2>
+<ul class="nets">
+<li><a href="https://www.instagram.com/saintnationapp/" target="_blank" rel="noopener">Instagram<span><bdi dir="ltr">@saintnationapp</bdi></span></a></li>
+<li><a href="https://www.tiktok.com/@saintnationapp" target="_blank" rel="noopener">TikTok<span><bdi dir="ltr">@saintnationapp</bdi></span></a></li>
+</ul>
+</section>
 <p class="work"><span data-t="work">Brands and partnerships</span><br><a href="mailto:jeansaintbusiness@gmail.com">jeansaintbusiness@gmail.com</a></p>
 <div class="tongues"><button data-l="en">English</button><button data-l="es">Español</button><button data-l="pt">Português</button><button data-l="ar" lang="ar">العربية</button></div>
 </div>
@@ -92,10 +104,10 @@ html[lang=ar] body,html[lang=ar] a{letter-spacing:0!important;line-height:1.5}
 <script>
 {
 const T={
-en:{role:'My workout and meal plan app',play:'Get it on Google Play',playNote:'3 days free to train, no card',notify:'Tell me when it’s on iPhone',site:'See the app at saintnation.app',work:'Brands and partnerships'},
-es:{role:'Mi app de entrenamiento y menú',play:'Descargar en Google Play',playNote:'3 días gratis para entrenar, sin tarjeta',notify:'Avísame para iPhone',site:'Ver la app en saintnation.app',work:'Marcas y colaboraciones'},
-ar:{role:'تطبيقي للتمرين والجدول الغذائي',play:'حمّله من Google Play',playNote:'ثلاثة أيام مجانية للتمرين، دون بطاقة',notify:'أخبرني عند توفره على iPhone',site:'شاهد التطبيق على saintnation.app',work:'العلامات التجارية والشراكات'},
-pt:{role:'Meu app de treino e cardápio',play:'Baixar no Google Play',playNote:'Em 30 países. No Brasil, em breve',notify:'Entrar na lista do Brasil',site:'Ver o app em saintnation.app',work:'Marcas e parcerias'}};
+en:{role:'My workout and meal plan app',play:'Get it on Google Play',playNote:'3 days free to train, no card',notify:'Tell me when it’s on iPhone',site:'See the app at saintnation.app',follow:'Follow the app',work:'Brands and partnerships'},
+es:{role:'Mi app de entrenamiento y menú',play:'Descargar en Google Play',playNote:'3 días gratis para entrenar, sin tarjeta',notify:'Avísame para iPhone',site:'Ver la app en saintnation.app',follow:'Sigue la app',work:'Marcas y colaboraciones'},
+ar:{role:'تطبيقي للتمرين والجدول الغذائي',play:'حمّله من Google Play',playNote:'ثلاثة أيام مجانية للتمرين، دون بطاقة',notify:'أخبرني عند توفره على iPhone',site:'شاهد التطبيق على saintnation.app',follow:'تابع التطبيق',work:'العلامات التجارية والشراكات'},
+pt:{role:'Meu app de treino e cardápio',play:'Baixar no Google Play',playNote:'Em 30 países. No Brasil, em breve',notify:'Entrar na lista do Brasil',site:'Ver o app em saintnation.app',follow:'Acompanhe o app',work:'Marcas e parcerias'}};
 const $=i=>document.getElementById(i),ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
 const set=l=>{document.documentElement.lang=l==='pt'?'pt-BR':l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
